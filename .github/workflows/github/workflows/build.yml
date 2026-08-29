@@ -1,0 +1,25 @@
+name: Build GB1190 Tweak
+on: [push]
+env:
+  THEOS_PACKAGE_SCHEME=rootless
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Theos
+        uses: theos/setup-theos@v1
+
+      - name: Build package
+        run: |
+          make clean
+          make package
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          path: packages/*.deb
+concurrency:
+  
