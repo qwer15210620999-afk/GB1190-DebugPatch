@@ -1,0 +1,7 @@
+Package: com.custom.goingballs1190.debugpatch
+Name: GoingBalls1190-DebugUIPatch
+Version: 1.1.90
+Architecture: arm64e
+Maintainer: Custom
+Description: Enable native DebugUI for Going Balls 1.1.90
+
