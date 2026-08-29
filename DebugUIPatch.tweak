@@ -1,0 +1,18 @@
+#import <substrate.h>
+#import <objc/runtime.h>
+
+%ctor
+{
+    // 游戏启动时直接写入DebugUI开关（不依赖GameManager，适配1.1.90）
+    Class UnityPlayerPrefs = objc_getClass("UnityPlayerPrefs");
+    if (UnityPlayerPrefs)
+    {
+        SEL setBoolSel = sel_registerName("SetBool:forKey:");
+        if ([UnityPlayerPrefs respondsToSelector:setBoolSel])
+        {
+            objc_msgSend(UnityPlayerPrefs, setBoolSel, YES, @"EnableDebugUI");
+            objc_msgSend(UnityPlayerPrefs, setBoolSel, YES, @"DebugMenuEnabled");
+        }
+    }
+}
+
